@@ -15,13 +15,13 @@ export const COMPANY_INFO = {
     'https://www.google.com/maps/search/?api=1&query=Eleko+Junction,+Kayetoro,+Near+Craineburg,+Lagos+State,+Nigeria',
   // Optional submission endpoint (e.g. Formspree or custom webhook) via Vite env var.
   // When unconfigured, the enquiry form prepares direct email/WhatsApp dispatch without faking delivery.
-  enquiryEndpoint: import.meta.env.VITE_ENQUIRY_ENDPOINT || '',
+  enquiryEndpoint: import.meta.env?.VITE_ENQUIRY_ENDPOINT || '',
   // Configurable social links — left empty until official corporate handles are supplied.
   socialLinks: {
-    linkedin: import.meta.env.VITE_SOCIAL_LINKEDIN || '',
-    instagram: import.meta.env.VITE_SOCIAL_INSTAGRAM || '',
-    facebook: import.meta.env.VITE_SOCIAL_FACEBOOK || '',
-    x: import.meta.env.VITE_SOCIAL_X || '',
+    linkedin: import.meta.env?.VITE_SOCIAL_LINKEDIN || '',
+    instagram: import.meta.env?.VITE_SOCIAL_INSTAGRAM || '',
+    facebook: import.meta.env?.VITE_SOCIAL_FACEBOOK || '',
+    x: import.meta.env?.VITE_SOCIAL_X || '',
   },
 };
 
