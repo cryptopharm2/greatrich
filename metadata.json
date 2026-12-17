@@ -1,0 +1,6 @@
+{
+  "name": "GreatRich Property And Food Ltd",
+  "description": "GreatRich Property And Food Ltd specializes in agro real estate, buying and selling verified farmlands, commercial livestock farming, moving farm goods nationwide, and commercial truck solutions in Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
