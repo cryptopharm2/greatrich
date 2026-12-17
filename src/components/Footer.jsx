@@ -1,15 +1,16 @@
+import { Link } from 'react-router-dom';
 import { Globe, Mail, MapPin, Phone, Share2 } from 'lucide-react';
 import { COMPANY_INFO } from '../config/siteConfig.js';
 import BrandLogo from './BrandLogo.jsx';
 
 const QUICK_LINKS = [
-  { label: 'Home', targetId: 'home', path: '/' },
-  { label: 'About Us', targetId: 'about', path: '/about' },
-  { label: 'Farmlands', targetId: 'farmlands', path: '/farmlands' },
-  { label: 'Livestock Farming', targetId: 'livestock', path: '/livestock' },
-  { label: 'Agro-Logistics', targetId: 'logistics', path: '/logistics' },
-  { label: 'Truck Rentals & Sales', targetId: 'truck-rentals', path: '/truck-rentals' },
-  { label: 'Contact', targetId: 'contact', path: '/contact' },
+  { label: 'Home', path: '/' },
+  { label: 'About Us', path: '/about' },
+  { label: 'Farmlands', path: '/farmlands' },
+  { label: 'Livestock Farming', path: '/livestock' },
+  { label: 'Agro-Logistics', path: '/logistics' },
+  { label: 'Truck Rentals & Sales', path: '/truck-rentals' },
+  { label: 'Contact', path: '/contact' },
 ];
 
 export default function Footer({ onNavigateSection }) {
@@ -26,7 +27,9 @@ export default function Footer({ onNavigateSection }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Column 1: Company Identity */}
           <div className="lg:col-span-4 space-y-4">
-            <BrandLogo inverted />
+            <Link to="/" className="inline-block">
+              <BrandLogo inverted />
+            </Link>
             <p className="text-xs font-semibold tracking-wider text-[#D8AD55] tabular-nums">
               RC {COMPANY_INFO.rcNumber}
             </p>
@@ -75,17 +78,13 @@ export default function Footer({ onNavigateSection }) {
             </h3>
             <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 text-sm">
               {QUICK_LINKS.map((link) => (
-                <li key={link.targetId}>
-                  <a
-                    href={`#${link.targetId}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigateSection(link.targetId, link.path);
-                    }}
+                <li key={link.path}>
+                  <Link
+                    to={link.path}
                     className="text-white/80 hover:text-white hover:underline underline-offset-4 transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

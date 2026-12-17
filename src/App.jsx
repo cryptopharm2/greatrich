@@ -1,95 +1,40 @@
-import { useCallback, useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { useCallback, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
-import HeroSection from './components/HeroSection.jsx';
-import ExploreServicesSection from './components/ExploreServicesSection.jsx';
-import AboutSection from './components/AboutSection.jsx';
-import RealEstateSection from './components/RealEstateSection.jsx';
-import LivestockSection from './components/LivestockSection.jsx';
-import LogisticsSection from './components/LogisticsSection.jsx';
-import TruckRentalsSection from './components/TruckRentalsSection.jsx';
-import WhyChooseAndCta from './components/WhyChooseAndCta.jsx';
-import ContactSection from './components/ContactSection.jsx';
 import Footer from './components/Footer.jsx';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton.jsx';
+import HomePage from './pages/HomePage.jsx';
+import AboutPage from './pages/AboutPage.jsx';
+import FarmlandsPage from './pages/FarmlandsPage.jsx';
+import LivestockPage from './pages/LivestockPage.jsx';
+import LogisticsPage from './pages/LogisticsPage.jsx';
+import TruckRentalsPage from './pages/TruckRentalsPage.jsx';
+import ContactPage from './pages/ContactPage.jsx';
 import { SERVICE_DROPDOWN_OPTIONS } from './data/servicesData.js';
 
-const ROUTE_TO_SECTION = {
-  '/': 'home',
-  '/about': 'about',
-  '/farmlands': 'farmlands',
-  '/real-estate': 'farmlands',
-  '/livestock': 'livestock',
-  '/logistics': 'logistics',
-  '/truck-rentals': 'truck-rentals',
-  '/contact': 'contact',
-};
+function ScrollToTopOnRoute() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
+  return null;
+}
 
-const TRACKED_SECTIONS = [
-  'home',
-  'services',
-  'about',
-  'farmlands',
-  'livestock',
-  'logistics',
-  'truck-rentals',
-  'contact',
-];
-
-function CorporateSite() {
+function MultiPageLayout() {
   const location = useLocation();
   const navigate = useNavigate();
-  const [activeSection, setActiveSection] = useState('home');
 
-  const scrollToElement = useCallback((targetId) => {
-    if (targetId === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const el = document.getElementById(targetId);
-    if (el) {
-      const headerOffset = 72;
-      const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    }
-  }, []);
-
-  const handleNavigateSection = useCallback(
-    (targetId, path) => {
-      setActiveSection(targetId);
-      if (path && location.pathname !== path) {
-        navigate(path);
+  const handleNavigatePage = useCallback(
+    (_targetId, path) => {
+      const destination = path || '/';
+      if (location.pathname !== destination) {
+        navigate(destination);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      window.requestAnimationFrame(() => scrollToElement(targetId));
     },
-    [location.pathname, navigate, scrollToElement]
+    [location.pathname, navigate]
   );
-
-  useEffect(() => {
-    const targetId = ROUTE_TO_SECTION[location.pathname];
-    if (targetId && targetId !== 'home') {
-      const timer = window.setTimeout(() => scrollToElement(targetId), 60);
-      return () => window.clearTimeout(timer);
-    }
-    return undefined;
-  }, [location.pathname, scrollToElement]);
-
-  useEffect(() => {
-    const handleScrollSpy = () => {
-      const scrollMarker = window.scrollY + 160;
-      let current = 'home';
-      for (const id of TRACKED_SECTIONS) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollMarker) {
-          current = id;
-        }
-      }
-      setActiveSection(current);
-    };
-
-    window.addEventListener('scroll', handleScrollSpy, { passive: true });
-    return () => window.removeEventListener('scroll', handleScrollSpy);
-  }, []);
 
   const handleServiceSearch = useCallback(
     (rawQuery, selectedValue) => {
@@ -98,7 +43,7 @@ function CorporateSite() {
       if (selectedValue && selectedValue !== 'all') {
         const option = SERVICE_DROPDOWN_OPTIONS.find((item) => item.value === selectedValue);
         if (option) {
-          handleNavigateSection(option.targetId, option.route);
+          navigate(option.route);
           return option;
         }
       }
@@ -113,8 +58,8 @@ function CorporateSite() {
           q.includes('ranch') ||
           q.includes('animal')
         ) {
-          const target = { label: 'Livestock Farming', targetId: 'livestock', route: '/livestock' };
-          handleNavigateSection(target.targetId, target.route);
+          const target = { label: 'Livestock Farming', route: '/livestock' };
+          navigate(target.route);
           return target;
         }
         if (
@@ -124,8 +69,8 @@ function CorporateSite() {
           q.includes('rental') ||
           q.includes('fleet')
         ) {
-          const target = { label: 'Truck Rentals & Sales', targetId: 'truck-rentals', route: '/truck-rentals' };
-          handleNavigateSection(target.targetId, target.route);
+          const target = { label: 'Truck Rentals & Sales', route: '/truck-rentals' };
+          navigate(target.route);
           return target;
         }
         if (
@@ -138,8 +83,8 @@ function CorporateSite() {
           q.includes('moving') ||
           q.includes('delivery')
         ) {
-          const target = { label: 'Moving Farm Goods & Agro-Logistics', targetId: 'logistics', route: '/logistics' };
-          handleNavigateSection(target.targetId, target.route);
+          const target = { label: 'Moving Farm Goods & Agro-Logistics', route: '/logistics' };
+          navigate(target.route);
           return target;
         }
         if (
@@ -153,49 +98,57 @@ function CorporateSite() {
           q.includes('sell') ||
           q.includes('estate')
         ) {
-          const target = { label: 'Agro Real Estate & Farmlands', targetId: 'farmlands', route: '/farmlands' };
-          handleNavigateSection(target.targetId, target.route);
+          const target = { label: 'Agro Real Estate & Farmlands', route: '/farmlands' };
+          navigate(target.route);
           return target;
         }
         if (q.includes('about') || q.includes('ceo') || q.includes('santos') || q.includes('company')) {
-          const target = { label: 'About GreatRich', targetId: 'about', route: '/about' };
-          handleNavigateSection(target.targetId, target.route);
+          const target = { label: 'About GreatRich', route: '/about' };
+          navigate(target.route);
           return target;
         }
         if (q.includes('contact') || q.includes('address') || q.includes('lagos') || q.includes('phone')) {
-          const target = { label: 'Contact Us', targetId: 'contact', route: '/contact' };
-          handleNavigateSection(target.targetId, target.route);
+          const target = { label: 'Contact Us', route: '/contact' };
+          navigate(target.route);
           return target;
         }
       }
 
-      const fallback = { label: 'Explore Our Services', targetId: 'services', route: '/' };
-      handleNavigateSection(fallback.targetId, fallback.route);
+      const fallback = { label: 'Farmlands & Agro Real Estate', route: '/farmlands' };
+      navigate(fallback.route);
       return fallback;
     },
-    [handleNavigateSection]
+    [navigate]
   );
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-white text-[#202820]">
-      <Navbar onNavigateSection={handleNavigateSection} activeSection={activeSection} />
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-white text-[#202820]">
+      <ScrollToTopOnRoute />
+      <Navbar activePath={location.pathname} onNavigateSection={handleNavigatePage} />
 
-      <main>
-        <HeroSection
-          onServiceSearch={handleServiceSearch}
-          onExploreMore={() => handleNavigateSection('services', '/')}
-        />
-        <ExploreServicesSection onNavigateSection={handleNavigateSection} />
-        <AboutSection onNavigateSection={handleNavigateSection} />
-        <RealEstateSection />
-        <LivestockSection />
-        <LogisticsSection onNavigateSection={handleNavigateSection} />
-        <TruckRentalsSection />
-        <WhyChooseAndCta onNavigateSection={handleNavigateSection} />
-        <ContactSection />
+      <main className="flex-1">
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                onNavigatePage={handleNavigatePage}
+                onServiceSearch={handleServiceSearch}
+              />
+            }
+          />
+          <Route path="/about" element={<AboutPage onNavigatePage={handleNavigatePage} />} />
+          <Route path="/farmlands" element={<FarmlandsPage />} />
+          <Route path="/real-estate" element={<Navigate to="/farmlands" replace />} />
+          <Route path="/livestock" element={<LivestockPage />} />
+          <Route path="/logistics" element={<LogisticsPage onNavigatePage={handleNavigatePage} />} />
+          <Route path="/truck-rentals" element={<TruckRentalsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
-      <Footer onNavigateSection={handleNavigateSection} />
+      <Footer onNavigateSection={handleNavigatePage} />
       <WhatsAppFloatingButton />
     </div>
   );
@@ -204,9 +157,7 @@ function CorporateSite() {
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="*" element={<CorporateSite />} />
-      </Routes>
+      <MultiPageLayout />
     </BrowserRouter>
   );
 }

@@ -88,7 +88,7 @@ export default function WhyChooseAndCta({ onNavigateSection }) {
             </button>
             <button
               type="button"
-              onClick={() => onNavigateSection('services', '/')}
+              onClick={() => onNavigateSection('farmlands', '/farmlands')}
               className="w-full sm:w-auto min-h-[46px] rounded-full border border-white/35 bg-white/10 px-7 py-3 text-xs font-semibold tracking-wider text-white uppercase hover:bg-white/20 transition-colors cursor-pointer"
             >
               EXPLORE OUR SERVICES

@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO, buildWhatsAppUrl } from '../config/siteConfig.js';
 
-export default function AboutSection({ onNavigateSection }) {
-  const [showProfileBrief, setShowProfileBrief] = useState(false);
+export default function AboutSection({ onNavigateSection, defaultExpanded = false }) {
+  const [showProfileBrief, setShowProfileBrief] = useState(defaultExpanded);
 
   return (
     <section id="about" className="bg-[#F7F8F4] py-20 md:py-24 border-y border-black/5">
@@ -97,19 +97,34 @@ export default function AboutSection({ onNavigateSection }) {
             )}
 
             <div className="mt-8">
-              <button
-                type="button"
-                onClick={() => setShowProfileBrief((prev) => !prev)}
-                className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#153D2B] px-6 py-3 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#24784C] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#153D2B]"
-              >
-                <span>{showProfileBrief ? 'HIDE CORPORATE BRIEF' : 'DISCOVER OUR COMPANY'}</span>
-                <ArrowRight
-                  className={`h-4 w-4 transition-transform duration-200 ${
-                    showProfileBrief ? 'rotate-90' : 'group-hover:translate-x-0.5'
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
+              {defaultExpanded ? (
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('contact', '/contact')}
+                  className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#153D2B] px-6 py-3 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#24784C] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#153D2B]"
+                >
+                  <span>CONNECT WITH OUR TEAM</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowProfileBrief(true);
+                    onNavigateSection('about', '/about');
+                  }}
+                  className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#153D2B] px-6 py-3 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#24784C] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#153D2B]"
+                >
+                  <span>DISCOVER OUR COMPANY</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
             </div>
           </div>
 

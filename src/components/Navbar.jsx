@@ -1,18 +1,19 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import BrandLogo from './BrandLogo.jsx';
 
 const NAV_ITEMS = [
-  { label: 'Home', targetId: 'home', path: '/' },
-  { label: 'About Us', targetId: 'about', path: '/about' },
-  { label: 'Farmlands', targetId: 'farmlands', path: '/farmlands' },
-  { label: 'Livestock', targetId: 'livestock', path: '/livestock' },
-  { label: 'Agro-Logistics', targetId: 'logistics', path: '/logistics' },
-  { label: 'Truck Rentals', targetId: 'truck-rentals', path: '/truck-rentals' },
-  { label: 'Contact', targetId: 'contact', path: '/contact' },
+  { label: 'Home', path: '/' },
+  { label: 'About Us', path: '/about' },
+  { label: 'Farmlands', path: '/farmlands' },
+  { label: 'Livestock', path: '/livestock' },
+  { label: 'Agro-Logistics', path: '/logistics' },
+  { label: 'Truck Rentals', path: '/truck-rentals' },
+  { label: 'Contact', path: '/contact' },
 ];
 
-export default function Navbar({ onNavigateSection, activeSection }) {
+export default function Navbar({ activePath = '/' }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -25,10 +26,13 @@ export default function Navbar({ onNavigateSection, activeSection }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleLinkClick = (e, item) => {
-    e.preventDefault();
+  useEffect(() => {
     setMobileOpen(false);
-    onNavigateSection(item.targetId, item.path);
+  }, [activePath]);
+
+  const isActivePath = (path) => {
+    if (path === '/farmlands' && activePath === '/real-estate') return true;
+    return activePath === path;
   };
 
   return (
@@ -41,14 +45,13 @@ export default function Navbar({ onNavigateSection, activeSection }) {
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
         {/* Left: Brand Logo */}
-        <a
-          href="#home"
-          onClick={(e) => handleLinkClick(e, NAV_ITEMS[0])}
+        <Link
+          to="/"
           className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D8AD55] rounded-md"
           aria-label="GreatRich Property And Food Ltd. Home"
         >
           <BrandLogo inverted={!scrolled && !mobileOpen} />
-        </a>
+        </Link>
 
         {/* Center: Clean Single-Line Navigation */}
         <nav
@@ -56,12 +59,11 @@ export default function Navbar({ onNavigateSection, activeSection }) {
           className="hidden xl:flex items-center gap-6"
         >
           {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.targetId;
+            const isActive = isActivePath(item.path);
             return (
-              <a
-                key={item.targetId}
-                href={`#${item.targetId}`}
-                onClick={(e) => handleLinkClick(e, item)}
+              <Link
+                key={item.path}
+                to={item.path}
                 className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D8AD55] ${
                   scrolled
                     ? isActive
@@ -80,16 +82,15 @@ export default function Navbar({ onNavigateSection, activeSection }) {
                     }`}
                   />
                 )}
-              </a>
+              </Link>
             );
           })}
         </nav>
 
         {/* Right: Client Enquiry + Primary Rounded CTA */}
         <div className="hidden md:flex items-center gap-5 shrink-0">
-          <a
-            href="#contact"
-            onClick={(e) => handleLinkClick(e, NAV_ITEMS[6])}
+          <Link
+            to="/contact"
             className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
               scrolled
                 ? 'text-[#202820]/80 hover:text-[#153D2B]'
@@ -97,18 +98,17 @@ export default function Navbar({ onNavigateSection, activeSection }) {
             }`}
           >
             Client Enquiry
-          </a>
-          <button
-            type="button"
-            onClick={() => onNavigateSection('contact', '/contact')}
-            className={`rounded-full px-5 py-2.5 text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8AD55] ${
+          </Link>
+          <Link
+            to="/contact"
+            className={`rounded-full px-5 py-2.5 text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8AD55] ${
               scrolled
                 ? 'bg-[#153D2B] text-white hover:bg-[#24784C]'
                 : 'bg-white text-[#153D2B] hover:bg-[#F7F8F4] shadow-sm'
             }`}
           >
             GET IN TOUCH
-          </button>
+          </Link>
         </div>
 
         {/* Mobile / Tablet Menu Button */}
@@ -131,28 +131,32 @@ export default function Navbar({ onNavigateSection, activeSection }) {
       {mobileOpen && (
         <div className="xl:hidden border-t border-black/5 bg-white px-5 pb-6 pt-3 shadow-lg">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.targetId}
-                href={`#${item.targetId}`}
-                onClick={(e) => handleLinkClick(e, item)}
-                className="flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium text-[#202820] hover:bg-[#F7F8F4] hover:text-[#153D2B] transition-colors"
-              >
-                <span>{item.label}</span>
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive = isActivePath(item.path);
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#F7F8F4] text-[#153D2B] font-semibold'
+                      : 'text-[#202820] hover:bg-[#F7F8F4] hover:text-[#153D2B]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
           </nav>
           <div className="mt-4 border-t border-black/5 pt-4">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onNavigateSection('contact', '/contact');
-              }}
-              className="w-full min-h-[44px] rounded-full bg-[#153D2B] px-6 py-3 text-sm font-semibold tracking-wider text-white uppercase hover:bg-[#24784C] transition-colors cursor-pointer"
+            <Link
+              to="/contact"
+              onClick={() => setMobileOpen(false)}
+              className="flex w-full min-h-[44px] items-center justify-center rounded-full bg-[#153D2B] px-6 py-3 text-sm font-semibold tracking-wider text-white uppercase hover:bg-[#24784C] transition-colors"
             >
               GET IN TOUCH
-            </button>
+            </Link>
           </div>
         </div>
       )}
