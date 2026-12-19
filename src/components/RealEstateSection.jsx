@@ -24,16 +24,16 @@ export default function RealEstateSection() {
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#24784C] uppercase">
+            <p className="text-xs font-semibold tracking-[0.08em] text-[#24784C]">
               Agro Real Estate Division
             </p>
             <h2
-              className="mt-2.5 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#202820]"
+              className="mt-2.5 font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.1] text-[#153D2B]"
               style={{ textWrap: 'balance' }}
             >
               Buying &amp; Selling Farmlands Across Nigeria
             </h2>
-            <p className="mt-3 text-base text-[#202820]/70 leading-relaxed">
+            <p className="mt-3 text-base text-[#202820]/78 leading-[1.65]">
               Verified agricultural land brokerage, structured farm estates, and ranch-ready
               acreage connecting genuine farmland sellers with agricultural investors and operators.
             </p>
@@ -82,11 +82,11 @@ export default function RealEstateSection() {
               </div>
 
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-semibold tracking-[0.12em] text-[#24784C] uppercase">
+                <p className="text-xs font-semibold tracking-[0.04em] text-[#24784C]">
                   {item.category}
                 </p>
 
-                <h3 className="mt-2 font-display text-xl font-semibold text-[#202820]">
+                <h3 className="mt-2 font-display text-[22px] font-semibold leading-[1.22] tracking-[-0.015em] text-[#1A241E]">
                   {item.title}
                 </h3>
 

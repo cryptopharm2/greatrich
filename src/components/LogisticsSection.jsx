@@ -10,16 +10,18 @@ export default function LogisticsSection({ onNavigateSection }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Side: Narrative + Primary Visual */}
           <div className="lg:col-span-6">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#D8AD55] uppercase">
+            <p className="text-xs font-semibold tracking-[0.08em] text-[#E8C472]">
               Farm-Goods Haulage &amp; Agro-Logistics
             </p>
             <h2
-              className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.15] text-white"
+              className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.1] text-white"
               style={{ textWrap: 'balance' }}
             >
-              Moving Farm Goods. Connecting Markets. Delivering Fresh.
+              Moving Farm Goods.{' '}
+              <span className="italic font-medium text-[#E8C472]">Connecting Markets.</span>{' '}
+              Delivering Fresh.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-white/85 max-w-xl">
+            <p className="mt-4 text-base leading-[1.65] text-white/88 max-w-xl">
               GreatRich Property And Food Ltd moves agricultural harvests, grains, fresh farm
               produce, livestock feed, and farming inputs safely from rural farmlands to wholesale
               markets and food processors nationwide.
@@ -58,10 +60,10 @@ export default function LogisticsSection({ onNavigateSection }) {
           <div className="lg:col-span-6">
             <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-6 sm:p-8">
               <div className="mb-6 flex items-center justify-between border-b border-white/12 pb-4">
-                <h3 className="font-display text-lg font-semibold text-white">
+                <h3 className="font-display text-xl font-semibold tracking-[-0.015em] text-white">
                   Farm-to-Market Haulage Capabilities
                 </h3>
-                <span className="text-xs font-medium tracking-wider text-[#D8AD55] uppercase">
+                <span className="text-xs font-semibold tracking-[0.04em] text-[#E8C472]">
                   Nigeria Nationwide
                 </span>
               </div>
@@ -70,14 +72,14 @@ export default function LogisticsSection({ onNavigateSection }) {
                 {LOGISTICS_PILLARS.map((pillar) => (
                   <div key={pillar.index} className="py-5 first:pt-1 last:pb-1">
                     <div className="flex items-start gap-4">
-                      <span className="font-display text-sm font-semibold tabular-nums text-[#D8AD55] pt-0.5">
+                      <span className="font-display italic text-lg font-medium tabular-nums text-[#E8C472] leading-none pt-0.5">
                         {pillar.index}.
                       </span>
                       <div>
-                        <h4 className="font-display text-base font-semibold text-white">
+                        <h4 className="font-display text-[17px] font-semibold tracking-[-0.01em] text-white">
                           {pillar.title}
                         </h4>
-                        <p className="mt-1.5 text-sm leading-relaxed text-white/75">
+                        <p className="mt-1.5 text-sm leading-[1.6] text-white/80">
                           {pillar.description}
                         </p>
                       </div>

@@ -52,13 +52,13 @@ export default function HeroSection({ onServiceSearch, onExploreMore }) {
         />
       </div>
 
-      {/* Measured contrast scrims so white text maintains >4.5:1 contrast */}
+      {/* Measured contrast scrims so white text maintains >4.5:1 contrast while golden-hour imagery shines */}
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0d261b]/82 via-[#153D2B]/55 to-[#0d261b]/28"
+        className="absolute inset-0 bg-gradient-to-r from-[#0b2318]/86 via-[#153D2B]/46 to-[#0b2318]/12"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/45"
+        className="absolute inset-0 bg-gradient-to-b from-black/38 via-transparent to-black/32"
         aria-hidden="true"
       />
 
@@ -66,17 +66,17 @@ export default function HeroSection({ onServiceSearch, onExploreMore }) {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-24 pb-20 lg:px-8">
         <div className="max-w-2xl">
           <h1
-            className="animate-fade-up font-display text-[34px] sm:text-[44px] lg:text-[54px] font-semibold leading-[1.12] tracking-tight text-white"
+            className="animate-fade-up font-display text-[38px] sm:text-[50px] lg:text-[62px] font-semibold leading-[1.06] tracking-[-0.025em] text-white"
             style={{ textWrap: 'balance' }}
           >
             Securing Farmlands.
             <br />
             Raising Livestock.
             <br />
-            Moving Farm Goods.
+            <span className="italic font-medium text-[#E8C472]">Moving Farm Goods.</span>
           </h1>
 
-          <p className="animate-fade-up-delay-1 mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-white/90">
+          <p className="animate-fade-up-delay-1 mt-6 max-w-xl text-base sm:text-[18px] leading-[1.65] text-white/92">
             Your trusted Nigerian partner in agro real estate, buying and selling verified
             farmlands, commercial livestock farming, farm produce haulage, and truck solutions.
           </p>

@@ -102,12 +102,28 @@ function MultiPageLayout() {
           navigate(target.route);
           return target;
         }
-        if (q.includes('about') || q.includes('ceo') || q.includes('santos') || q.includes('company')) {
+        if (
+          q.includes('about') ||
+          q.includes('ceo') ||
+          q.includes('md') ||
+          q.includes('santos') ||
+          q.includes('ajaka') ||
+          q.includes('company')
+        ) {
           const target = { label: 'About GreatRich', route: '/about' };
           navigate(target.route);
           return target;
         }
-        if (q.includes('contact') || q.includes('address') || q.includes('lagos') || q.includes('phone')) {
+        if (
+          q.includes('contact') ||
+          q.includes('address') ||
+          q.includes('warri') ||
+          q.includes('delta') ||
+          q.includes('orhuworun') ||
+          q.includes('lagos') ||
+          q.includes('phone') ||
+          q.includes('whatsapp')
+        ) {
           const target = { label: 'Contact Us', route: '/contact' };
           navigate(target.route);
           return target;

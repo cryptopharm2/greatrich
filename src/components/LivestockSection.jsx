@@ -37,16 +37,16 @@ export default function LivestockSection() {
 
           {/* Right: Livestock Farming Overview */}
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#24784C] uppercase">
+            <p className="text-xs font-semibold tracking-[0.08em] text-[#24784C]">
               Livestock Farming Division
             </p>
             <h2
-              className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.16] text-[#202820]"
+              className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.1] text-[#153D2B]"
               style={{ textWrap: 'balance' }}
             >
               Commercial Livestock Farming &amp; Food Supply
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#202820]/75">
+            <p className="mt-4 text-base leading-[1.65] text-[#202820]/78">
               GreatRich Property And Food Ltd operates disciplined livestock farming backed by
               fertile pastureland, hygienic housing, and direct supply chains to food processors
               and commercial buyers.

@@ -23,16 +23,16 @@ export default function TruckRentalsSection() {
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#24784C] uppercase">
+            <p className="text-xs font-semibold tracking-[0.08em] text-[#24784C]">
               Agro-Logistics Fleet Solutions
             </p>
             <h2
-              className="mt-2.5 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#202820]"
+              className="mt-2.5 font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.1] text-[#153D2B]"
               style={{ textWrap: 'balance' }}
             >
               Truck Rentals &amp; Sales Nationwide
             </h2>
-            <p className="mt-3 text-base text-[#202820]/75 leading-relaxed">
+            <p className="mt-3 text-base text-[#202820]/78 leading-[1.65]">
               Access dependable commercial trucks for moving farm goods, harvest produce,
               livestock feed, and agricultural equipment across Nigeria.
             </p>
@@ -82,14 +82,14 @@ export default function TruckRentalsSection() {
 
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-center gap-2 text-xs text-[#202820]/65">
-                  <span className="font-semibold tracking-[0.1em] text-[#24784C] uppercase">
+                  <span className="font-semibold tracking-[0.04em] text-[#24784C]">
                     {truck.modeLabel}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>Nationwide</span>
                 </div>
 
-                <h3 className="mt-2 font-display text-xl font-semibold text-[#202820]">
+                <h3 className="mt-2 font-display text-[22px] font-semibold leading-[1.22] tracking-[-0.015em] text-[#1A241E]">
                   {truck.category}
                 </h3>
 

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO, buildWhatsAppUrl } from '../config/siteConfig.js';
+import SafeImage from './SafeImage.jsx';
 
 export default function AboutSection({ onNavigateSection, defaultExpanded = false }) {
   const [showProfileBrief, setShowProfileBrief] = useState(defaultExpanded);
@@ -8,14 +9,14 @@ export default function AboutSection({ onNavigateSection, defaultExpanded = fals
   return (
     <section id="about" className="bg-[#F7F8F4] py-20 md:py-24 border-y border-black/5">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Corporate Narrative */}
-          <div className="lg:col-span-7">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#24784C] uppercase">
+          <div className="lg:col-span-6">
+            <p className="text-xs font-semibold tracking-[0.08em] text-[#24784C]">
               About GreatRich
             </p>
             <h2
-              className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.16] text-[#202820]"
+              className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.1] text-[#153D2B]"
               style={{ textWrap: 'balance' }}
             >
               Connecting Land, Livestock, and Agricultural Supply Chains
@@ -46,7 +47,7 @@ export default function AboutSection({ onNavigateSection, defaultExpanded = fals
                 ·
               </span>
               <span className="text-[#202820]/75">
-                Registered Corporate Entity · Lagos State, Nigeria
+                Registered Corporate Entity · Delta &amp; Lagos States, Nigeria
               </span>
             </div>
 
@@ -128,45 +129,45 @@ export default function AboutSection({ onNavigateSection, defaultExpanded = fals
             </div>
           </div>
 
-          {/* Right Column: Executive Portrait Placeholder (Non-fabricated monogram crest) */}
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl bg-white border border-black/8 shadow-sm">
-              {/* Architectural Portrait Frame */}
-              <div className="relative flex aspect-[4/3] flex-col items-center justify-center bg-gradient-to-br from-[#153D2B] via-[#184833] to-[#0f2b1e] p-8 text-center">
-                {/* Subtle geometric framing lines */}
-                <div
-                  className="pointer-events-none absolute inset-4 rounded-xl border border-[#D8AD55]/25"
-                  aria-hidden="true"
-                />
-                <div className="relative z-10 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#D8AD55]/70 bg-[#153D2B]/90 shadow-inner">
-                  <span className="font-display text-2xl font-semibold tracking-wider text-[#D8AD55]">
-                    SA
-                  </span>
-                </div>
-                <p className="relative z-10 mt-5 text-[11px] font-medium tracking-[0.18em] text-[#D8AD55]/90 uppercase">
-                  Executive Leadership
-                </p>
-                <p className="relative z-10 mt-1 text-xs text-white/70">
-                  GreatRich Property And Food Ltd.
-                </p>
-              </div>
+          {/* Right Column: Executive Leadership Team */}
+          <div className="lg:col-span-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
+              {COMPANY_INFO.leadership.map((leader) => (
+                <article
+                  key={leader.name}
+                  className="flex flex-col overflow-hidden rounded-2xl bg-white border border-black/8 shadow-sm"
+                >
+                  <div
+                    className={`relative aspect-[4/4] overflow-hidden border-b border-black/5 ${leader.frameClass}`}
+                  >
+                    <SafeImage
+                      src={leader.photo}
+                      alt={`${leader.name}, ${leader.role} of ${COMPANY_INFO.name}`}
+                      loading="eager"
+                      fallbackTitle={leader.name}
+                      className={leader.imgClass}
+                    />
+                  </div>
 
-              {/* Executive Identity Caption */}
-              <div className="p-6 sm:p-7">
-                <p className="text-xs font-medium tracking-wide text-[#24784C] uppercase">
-                  Leadership Profile
-                </p>
-                <h3 className="mt-1.5 font-display text-xl font-semibold text-[#202820]">
-                  {COMPANY_INFO.chairman}
-                </h3>
-                <p className="mt-1 text-sm font-medium text-[#202820]/70">
-                  {COMPANY_INFO.chairmanTitle}
-                </p>
-                <div className="mt-4 flex items-center justify-between border-t border-black/8 pt-4 text-xs text-[#202820]/60">
-                  <span className="tabular-nums">RC Number: {COMPANY_INFO.rcNumber}</span>
-                  <span>Lagos, Nigeria</span>
-                </div>
-              </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-xs font-semibold tracking-[0.04em] text-[#24784C]">
+                      Leadership Profile
+                    </p>
+                    <h3 className="mt-1.5 font-display text-xl font-semibold leading-snug tracking-[-0.015em] text-[#1A241E]">
+                      {leader.name}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-[#202820]/75">
+                      {leader.role}
+                    </p>
+                    <div className="mt-auto pt-4">
+                      <div className="flex items-center justify-between border-t border-black/8 pt-3 text-[11px] text-[#202820]/60">
+                        <span className="tabular-nums">RC {COMPANY_INFO.rcNumber}</span>
+                        <span>Warri &amp; Lagos</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </div>

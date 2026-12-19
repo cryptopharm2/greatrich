@@ -1,58 +1,34 @@
-export default function BrandLogo({ inverted = false, compact = false }) {
+export default function BrandLogo({ inverted = false, compact = false, size = 'md' }) {
+  const isLarge = size === 'lg';
+
   return (
-    <span className="inline-flex items-center gap-2.5 shrink-0 select-none">
+    <span className="inline-flex items-center gap-3 shrink-0 select-none">
       <span
-        className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
-          inverted
-            ? 'border-white/25 bg-white/10 text-white'
-            : 'border-[#153D2B]/15 bg-[#153D2B] text-white'
-        }`}
-        aria-hidden="true"
+        className={`flex items-center justify-center overflow-hidden rounded-xl bg-[#FCF9F2] ring-1 transition-all shrink-0 ${
+          isLarge ? 'h-14 w-14 shadow-md' : 'h-11 w-11 shadow-sm'
+        } ${inverted ? 'ring-white/30' : 'ring-black/10'}`}
       >
-        <svg
-          viewBox="0 0 32 32"
-          fill="none"
-          className="h-5 w-5"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          {/* Agro land horizon & farmstead barn silhouette */}
-          <path
-            d="M4.5 23V12.5L11.5 6.5L18.5 12.5V16"
-            stroke="currentColor"
-            strokeWidth="1.9"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M9 15.5C9 13.8 10.6 12.5 12.5 12.5C12.5 14.4 10.9 15.5 9 15.5Z"
-            fill="#D8AD55"
-          />
-          {/* Commercial agro-haulage truck */}
-          <path
-            d="M14.5 23H27V18L23.8 15H14.5V23Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-          <circle cx="17.5" cy="24.8" r="1.7" fill="#D8AD55" />
-          <circle cx="24.2" cy="24.8" r="1.7" fill="#D8AD55" />
-        </svg>
+        <img
+          src="/assets/aistudio/image_1eeb825d.png"
+          alt="GreatRich Property & Food Ltd logo"
+          className="h-full w-full object-contain scale-[1.28]"
+        />
       </span>
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-base font-bold tracking-[0.06em] whitespace-nowrap ${
-            inverted ? 'text-white' : 'text-[#153D2B]'
-          }`}
+          className={`font-sans font-extrabold tracking-[0.07em] whitespace-nowrap ${
+            isLarge ? 'text-lg' : 'text-[15px]'
+          } ${inverted ? 'text-white' : 'text-[#153D2B]'}`}
         >
           GREATRICH
         </span>
         {!compact && (
           <span
-            className={`mt-0.5 text-[9px] font-medium tracking-[0.14em] whitespace-nowrap ${
-              inverted ? 'text-white/80' : 'text-[#24784C]'
-            }`}
+            className={`mt-1 font-medium tracking-[0.13em] whitespace-nowrap ${
+              isLarge ? 'text-[10px]' : 'text-[9px]'
+            } ${inverted ? 'text-white/80' : 'text-[#24784C]'}`}
           >
-            PROPERTY AND FOOD LTD.
+            PROPERTY &amp; FOOD LTD
           </span>
         )}
       </span>

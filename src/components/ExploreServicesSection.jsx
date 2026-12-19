@@ -9,10 +9,10 @@ export default function ExploreServicesSection({ onNavigateSection }) {
     <section id="services" className="bg-white py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-tight text-[#202820]">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.1] tracking-[-0.025em] text-[#153D2B]">
             Explore Our Services
           </h2>
-          <p className="text-sm text-[#202820]/65 max-w-md">
+          <p className="text-[15px] leading-relaxed text-[#202820]/75 max-w-md">
             Agro real estate, farmland buying and selling, commercial livestock farming, and nationwide farm-goods haulage.
           </p>
         </div>
@@ -36,16 +36,16 @@ export default function ExploreServicesSection({ onNavigateSection }) {
                 />
               </div>
               <div className="mt-5">
-                <p className="text-xs font-semibold tracking-[0.12em] text-[#24784C] uppercase">
+                <p className="text-xs font-semibold tracking-[0.06em] text-[#24784C]">
                   {main.category}
                 </p>
                 <h3
-                  className="mt-2 font-display text-xl sm:text-2xl font-semibold leading-snug text-[#202820] group-hover:text-[#153D2B] transition-colors"
+                  className="mt-2 font-display text-2xl sm:text-[28px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#1A241E] group-hover:text-[#153D2B] transition-colors"
                   style={{ textWrap: 'balance' }}
                 >
                   {main.title}
                 </h3>
-                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#202820]/70">
+                <p className="mt-3 text-[15px] sm:text-base leading-[1.65] text-[#202820]/78">
                   {main.description}
                 </p>
                 <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#153D2B] px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase transition-colors group-hover:bg-[#24784C]">
@@ -87,13 +87,13 @@ export default function ExploreServicesSection({ onNavigateSection }) {
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[11px] font-semibold tracking-[0.12em] text-[#24784C] uppercase">
+                      <p className="text-xs font-semibold tracking-[0.04em] text-[#24784C]">
                         {card.category}
                       </p>
-                      <h3 className="mt-1.5 font-display text-lg font-semibold leading-snug text-[#202820] group-hover:text-[#153D2B] transition-colors">
+                      <h3 className="mt-1.5 font-display text-[20px] font-semibold leading-[1.24] tracking-[-0.015em] text-[#1A241E] group-hover:text-[#153D2B] transition-colors">
                         {card.title}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#202820]/70">
+                      <p className="mt-1.5 text-sm leading-[1.6] text-[#202820]/78">
                         {card.description}
                       </p>
                       <span className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#153D2B]">

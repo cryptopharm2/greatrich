@@ -81,7 +81,7 @@ export const AGRO_REAL_ESTATE_SOLUTIONS = [
     category: 'Agro-Estate Development',
     filterGroup: 'estates',
     title: 'Structured Agro-Estate Plots',
-    locationPlaceholder: 'Lagos & South-West Corridors · Survey Brief on Request',
+    locationPlaceholder: 'Delta, Lagos & Southern Corridors · Survey Brief on Request',
     description:
       'Accessible farm estate developments planned with perimeter layout, internal farm roads, and readiness for productive agricultural use.',
     image: IMAGES.agroGreenhouseEstate,

@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
+  Globe,
   Mail,
   MapPin,
   MessageCircle,
@@ -154,18 +155,19 @@ export default function ContactSection() {
     <section id="contact" className="bg-white py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="max-w-2xl mb-12">
-          <p className="text-xs font-semibold tracking-[0.14em] text-[#24784C] uppercase">
+          <p className="text-xs font-semibold tracking-[0.08em] text-[#24784C]">
             Contact &amp; Enquiries
           </p>
           <h2
-            className="mt-2.5 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#202820]"
+            className="mt-2.5 font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.1] text-[#153D2B]"
             style={{ textWrap: 'balance' }}
           >
-            Connect With GreatRich Property And Food Ltd.
+            Connect With {COMPANY_INFO.name}.
           </h2>
-          <p className="mt-3 text-base text-[#202820]/70 leading-relaxed">
-            Reach our corporate desk in Lagos for buying or selling farmlands, livestock farming
-            enquiries, farm-goods haulage, and commercial truck solutions.
+          <p className="mt-3 text-base text-[#202820]/78 leading-[1.65]">
+            Reach our Head Office in Warri, Delta State or our Lagos office for buying or selling
+            farmlands, livestock farming enquiries, farm-goods haulage, and commercial truck
+            solutions.
           </p>
         </div>
 
@@ -188,23 +190,35 @@ export default function ContactSection() {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#24784C]" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#202820]/55">
-                      Head Office Address
+                      Head Office (Delta State)
                     </p>
-                    <p className="mt-0.5 leading-relaxed">{COMPANY_INFO.address}</p>
+                    <p className="mt-0.5 leading-relaxed">{COMPANY_INFO.headOfficeAddress}</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#24784C]" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D8AD55]" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#202820]/55">
-                      Corporate Email
+                      Lagos Address
+                    </p>
+                    <p className="mt-0.5 leading-relaxed">{COMPANY_INFO.lagosAddress}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#24784C]" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#202820]/55">
+                      WhatsApp
                     </p>
                     <a
-                      href={`mailto:${COMPANY_INFO.email}`}
-                      className="mt-0.5 inline-block font-medium text-[#153D2B] underline decoration-[#153D2B]/30 underline-offset-4 hover:text-[#24784C]"
+                      href={buildWhatsAppUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-0.5 inline-block tabular-nums font-medium text-[#153D2B] underline decoration-[#153D2B]/30 underline-offset-4 hover:text-[#24784C]"
                     >
-                      {COMPANY_INFO.email}
+                      {COMPANY_INFO.whatsappPhone}
                     </a>
                   </div>
                 </div>
@@ -213,7 +227,7 @@ export default function ContactSection() {
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#24784C]" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#202820]/55">
-                      Direct Telephone Lines
+                      Direct Telephone
                     </p>
                     <div className="mt-1 flex flex-col gap-1 tabular-nums">
                       {COMPANY_INFO.phones.map((num) => (
@@ -230,10 +244,42 @@ export default function ContactSection() {
                 </div>
 
                 <div className="flex items-start gap-3">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#24784C]" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#202820]/55">
+                      Corporate Email
+                    </p>
+                    <a
+                      href={`mailto:${COMPANY_INFO.email}`}
+                      className="mt-0.5 inline-block font-medium text-[#153D2B] underline decoration-[#153D2B]/30 underline-offset-4 hover:text-[#24784C] break-all"
+                    >
+                      {COMPANY_INFO.email}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[#24784C]" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#202820]/55">
+                      Website
+                    </p>
+                    <a
+                      href={COMPANY_INFO.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-0.5 inline-block font-medium text-[#153D2B] underline decoration-[#153D2B]/30 underline-offset-4 hover:text-[#24784C] break-all"
+                    >
+                      {COMPANY_INFO.website}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
                   <User className="mt-0.5 h-4 w-4 shrink-0 text-[#24784C]" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#202820]/55">
-                      Chairman / CEO
+                      {COMPANY_INFO.chairmanTitle}
                     </p>
                     <p className="mt-0.5 font-medium text-[#202820]">{COMPANY_INFO.chairman}</p>
                   </div>
@@ -241,18 +287,18 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Address Location Card (Search-URL Based — No Invented Coordinates) */}
-            <div className="overflow-hidden rounded-2xl border border-black/8 bg-[#153D2B] p-6 text-white">
+            {/* Office Locations Map Card (Search-URL Based — No Invented Coordinates) */}
+            <div className="overflow-hidden rounded-2xl border border-black/8 bg-[#153D2B] p-6 text-white space-y-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-[11px] font-semibold tracking-[0.14em] text-[#D8AD55] uppercase">
-                    Office Location Map
+                    Office Locations
                   </p>
                   <h4 className="mt-1.5 font-display text-lg font-semibold text-white">
-                    Eleko Junction, Kayetoro
+                    Head Office — Warri, Delta State
                   </h4>
                   <p className="mt-1 text-sm text-white/80 leading-relaxed">
-                    Near Craineburg, Lagos State, Nigeria
+                    {COMPANY_INFO.headOfficeShortAddress}
                   </p>
                 </div>
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#D8AD55]">
@@ -260,18 +306,36 @@ export default function ContactSection() {
                 </span>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <div className="border-t border-white/15 pt-4">
+                <h4 className="font-display text-base font-semibold text-white">
+                  Lagos Office — Eleko Junction
+                </h4>
+                <p className="mt-1 text-sm text-white/80 leading-relaxed">
+                  {COMPANY_INFO.lagosShortAddress}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
-                  href={COMPANY_INFO.mapsSearchUrl}
+                  href={COMPANY_INFO.headOfficeMapsSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-semibold tracking-wider text-[#153D2B] uppercase hover:bg-[#F7F8F4] transition-colors"
                 >
-                  <span>Open in Google Maps</span>
+                  <span>Warri Map</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
                 <a
-                  href={buildWhatsAppUrl('Directions to Eleko Junction Head Office')}
+                  href={COMPANY_INFO.lagosMapsSearchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2 text-xs font-semibold tracking-wider text-white uppercase hover:bg-white/20 transition-colors"
+                >
+                  <span>Lagos Map</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={buildWhatsAppUrl('Directions to GreatRich Head Office / Lagos Office')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-xs font-medium text-white hover:bg-white/10 transition-colors"
@@ -286,7 +350,7 @@ export default function ContactSection() {
           {/* Right Column: Client Enquiry Form */}
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-black/8 bg-white p-6 sm:p-8 shadow-sm">
-              <h3 className="font-display text-2xl font-semibold text-[#202820]">
+              <h3 className="font-display text-2xl sm:text-[26px] font-semibold tracking-[-0.02em] text-[#153D2B]">
                 Send an Enquiry
               </h3>
               <p className="mt-1.5 text-sm text-[#202820]/70">
